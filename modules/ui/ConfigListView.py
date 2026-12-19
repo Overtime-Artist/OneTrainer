@@ -277,6 +277,27 @@ class BaseConfigListView(ABC):
             self._create_element_list()
         self.save_current_config()
 
+    def _move_element(self, move_i, direction):
+        # Swap with the nearest element in `direction` (-1 or 1) that is visible under the current filters,
+        # so hidden elements are skipped over rather than becoming invisible swap targets.
+        target_i = move_i + direction
+        while 0 <= target_i < len(self.current_config) and not self._element_matches_filters(self.current_config[target_i]):
+            target_i += direction
+        if not (0 <= move_i < len(self.current_config)) or not (0 <= target_i < len(self.current_config)):
+            return
+
+        config = self.current_config
+        config[move_i], config[target_i] = config[target_i], config[move_i]
+        if self.widgets_initialized and len(self.widgets) == len(config):
+            self.widgets[move_i], self.widgets[target_i] = self.widgets[target_i], self.widgets[move_i]
+            self.widgets[move_i].i = move_i
+            self.widgets[target_i].i = target_i
+            self._update_widget_visibility()
+        else:
+            self.widgets_initialized = False
+            self._create_element_list()
+        self.save_current_config()
+
     def __load_current_config(self, filename):
         try:
             with open(filename, "r") as f:

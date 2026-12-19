@@ -53,8 +53,10 @@ _STYLESHEET = """
     QPushButton[compactButton="true"] {{ padding: 3px 8px; }}
     QPushButton#trainingButton, QPushButton#tensorboardButton {{ font-size: 10pt; }}
     QPushButton#trainingButton {{ padding: 3px 10px; font-weight: 550; }}
-    QPushButton[listAction="remove"], QPushButton[listAction="clone"] {{ padding: 0; font-size: 18px; }}
-    QPushButton[listAction="clone"] {{ font-weight: bold; }}
+    QPushButton[listAction="remove"], QPushButton[listAction="clone"],
+    QPushButton[listAction="move_left"], QPushButton[listAction="move_right"] {{ padding: 0; font-size: 18px; }}
+    QPushButton[listAction="clone"], QPushButton[listAction="move_left"],
+    QPushButton[listAction="move_right"] {{ font-weight: bold; }}
     QCheckBox::indicator {{ width: 16px; height: 16px; }}
     QCheckBox[largeIndicator="true"]::indicator {{ width: 20px; height: 20px; }}
     QToolButton {{ padding-top: 0px; padding-bottom: 0px; padding-right: 40px; }}

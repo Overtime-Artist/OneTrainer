@@ -133,7 +133,7 @@ class ConceptTabView(ConfigListView, BaseConceptTabView):
         return self.controller.open_element_window(self.master, self.current_config[i], ui_state[0], ui_state[1], ui_state[2], ConceptWindowView)
 
     def create_widget(self, master, element, i, open_command, remove_command, clone_command, save_command):
-        return ConceptWidgetView(master, element, i, open_command, remove_command, clone_command, save_command, self.controller)
+        return ConceptWidgetView(master, element, i, open_command, remove_command, clone_command, save_command, self.controller, self._move_element)
 
     def _create_element_list_frame(self, master):
         frame = super()._create_element_list_frame(master)
@@ -232,7 +232,7 @@ class ConceptTabView(ConfigListView, BaseConceptTabView):
 
 class ConceptWidgetView(BaseConceptWidgetView, QWidget):
 
-    def __init__(self, master, concept, i, open_command, remove_command, clone_command, save_command, controller):
+    def __init__(self, master, concept, i, open_command, remove_command, clone_command, save_command, controller, move_command):
         QWidget.__init__(self, master)
         BaseConceptWidgetView.__init__(self, pyside6_components, concept)
         self.ui_state = PySide6UIState(concept)
@@ -268,6 +268,18 @@ class ConceptWidgetView(BaseConceptWidgetView, QWidget):
             tooltip="Duplicates the concept",
         )
         clone_btn.move(34 + control_margin, control_margin)
+
+        move_left_btn = pyside6_components.list_action_button(
+            self, "move_left", lambda: move_command(self.i, -1), size=24,
+            tooltip="Moves the concept one place earlier in the list",
+        )
+        move_left_btn.move(5 + control_margin, 150 - 24 - control_margin)
+
+        move_right_btn = pyside6_components.list_action_button(
+            self, "move_right", lambda: move_command(self.i, 1), size=24,
+            tooltip="Moves the concept one place later in the list",
+        )
+        move_right_btn.move(155 - 24 - control_margin, 150 - 24 - control_margin)
 
         enabled_cb = QCheckBox(self)
         enabled_cb.setChecked(concept.enabled)

@@ -839,7 +839,7 @@ class _ListActionButton(QPushButton):
 
 def list_action_button(
         master: QWidget,
-        action: Literal["remove", "clone"],
+        action: Literal["remove", "clone", "move_left", "move_right"],
         command: Callable[[], None],
         *,
         row: int | None = None,
@@ -848,11 +848,18 @@ def list_action_button(
         tooltip: str | None = None,
 ) -> QPushButton:
     """Create a themed list action, optionally placed in a form grid."""
-    component = _ListActionButton("x" if action == "remove" else "+", master)
+    text, accessible_name, css_class = {
+        "remove": ("x", "Remove", "destructive-action"),
+        "clone": ("+", "Duplicate", "confirm-action"),
+        "move_left": ("<", "Move left", None),
+        "move_right": (">", "Move right", None),
+    }[action]
+    component = _ListActionButton(text, master)
     component.setProperty("listAction", action)
-    component.setProperty("class", "destructive-action" if action == "remove" else "confirm-action")
+    if css_class:
+        component.setProperty("class", css_class)
     component.setFixedSize(size, size)
-    component.setAccessibleName("Remove" if action == "remove" else "Duplicate")
+    component.setAccessibleName(accessible_name)
     if tooltip:
         _set_tooltip(component, tooltip)
     component.clicked.connect(command)
